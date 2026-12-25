@@ -76,7 +76,6 @@ def add_visit(visits, doctor, time_text, patient):
     start = first_position(visits, doctor)
     end = after_last(visits, doctor)
 
-    # Tìm vị trí giờ khám bằng tìm kiếm nhị phân trong nhóm bác sĩ.
     low = start
     high = end
     while low < high:
@@ -86,7 +85,6 @@ def add_visit(visits, doctor, time_text, patient):
         else:
             low = mid + 1
 
-    # Nếu giờ đã tồn tại trong nhóm bác sĩ thì không thay đổi lịch.
     if low < end and visits[low][1] == time_text:
         raise ValueError(f"Bác sĩ {doctor} đã có lịch lúc {time_text}")
 
